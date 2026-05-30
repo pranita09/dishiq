@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Header from "@/components/Header";
+import { ClerkProvider } from "@clerk/nextjs";
+import { neobrutalism } from "@clerk/ui/themes";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -17,6 +19,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    <ClerkProvider appearance={{
+      theme: neobrutalism,
+    }}>
     <html
       lang="en"
       suppressHydrationWarning
@@ -32,5 +37,6 @@ export default function RootLayout({
         </footer>
       </body>
     </html>
+    </ClerkProvider>
   );  
 }
