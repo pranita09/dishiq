@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from './ui/dialog'
+import PricingSection from './PricingSection'
 
 
 const PricingModal = ({children, subscriptionTier = "free"}) => {
@@ -12,8 +13,9 @@ const canOpen = subscriptionTier === "free";
   return (
     <Dialog open={isOpen} onOpenChange={ canOpen ? setIsOpen : undefined}>
         <DialogTrigger>{children}</DialogTrigger>
-        <DialogContent>
+        <DialogContent className='p-8 pt-4 sm:max-w-4xl'>
             <DialogTitle />  
+            <PricingSection />
         </DialogContent>
   </Dialog>
 );
